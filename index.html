@@ -1,103 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anddy Aguilar — Ingeniero en Sistemas | Full Stack Developer</title>
-<meta name="description" content="Portafolio de Anddy Aguilar: desarrollo Full Stack, sistemas de ventas, gestión de pedidos e inteligencia artificial aplicada.">
-<meta property="og:title" content="Anddy Aguilar — Full Stack Developer">
-<meta property="og:description" content="Sistemas web orientados a resolver problemas reales de negocio. Proyectos, demos y contacto.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0E1613">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b100f">
+  <meta name="description" content="Portafolio profesional de Anddy Aguilar, Ingeniero en Sistemas y desarrollador Full Stack. Proyectos web, APIs, bases de datos y automatización.">
+  <meta property="og:title" content="Anddy Aguilar — Full Stack Developer">
+  <meta property="og:description" content="Desarrollo de software para resolver problemas reales de negocio.">
+  <meta property="og:type" content="website">
+  <title>Anddy Aguilar | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="top"><div class="wrap">
-  <div class="brand"><strong>Anddy Aguilar</strong><span class="dot mono">·dev</span></div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">☰</button>
-  <nav id="primary-nav">
-    <a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
-    <button class="theme-toggle" id="theme-toggle" type="button">◑ Claro</button>
-  </nav>
-</div></header>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#inicio" aria-label="Anddy Aguilar, inicio"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ANDDY AGUILAR<small>INGENIERO EN SISTEMAS</small></span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+    <nav id="primary-nav" aria-label="Navegación principal">
+      <a href="#proyectos">Proyectos</a><a href="#habilidades">Stack técnico</a><a href="#trayectoria">Trayectoria</a><a href="#contacto" class="nav-contact">Hablemos <span>↗</span></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema">☼</button>
+    </nav>
+  </div>
+</header>
 <main id="contenido">
-  <div class="hero"><div class="wrap">
-    <span class="mono">INGENIERÍA EN SISTEMAS / DESARROLLO FULL STACK</span>
-    <h1>Construyo sistemas web que resuelven problemas reales de negocio.</h1>
-    <p class="lead">Combino desarrollo web, bases de datos y automatización para crear herramientas prácticas: gestión de pedidos, ventas e inventario, además de soluciones con inteligencia artificial.</p>
-    <div class="btns"><a class="btn main" href="#proyectos">Explorar proyectos →</a><a class="btn alt" href="https://github.com/Anddyaguilar" target="_blank" rel="noopener">GitHub</a><a class="btn alt" href="mailto:anddyaguilar07@gmail.com">Contactarme</a></div>
-  </div></div>
-
-  <section id="proyectos"><div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>Proyectos seleccionados</h2></div>
-    <p class="desc" style="color:var(--fg-dim);margin:-.8rem 0 1.5rem">Demos de portafolio con datos ficticios. Las demos estáticas muestran flujos de interfaz; no sustituyen un backend desplegado.</p>
-
-    <article class="proj">
-      <div class="proj-top"><h3>Sistema de pedidos inteligente</h3><span class="status">Full Stack · OCR</span></div>
-      <p class="desc">Aplicación para gestionar pedidos con una interfaz React y un backend Node.js/Express. El repositorio incluye integración con MySQL, herramientas OCR y dependencias para funciones de IA.</p>
-      <ul class="feat"><li>Frontend y backend organizados por separado.</li><li>Esquema de base de datos SQL y dependencias de OCR.</li><li>La aplicación original usa React y requiere sus dependencias y backend configurado para ejecutarse. No se presenta como demo estática porque necesita servicios de servidor.</li></ul>
-      <ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>OCR</li></ul>
-      <p class="links"><a href="demos/pedidos/">Ver interfaz demo ↗</a> · <a href="https://github.com/Anddyaguilar/sistema-pedidos" target="_blank" rel="noopener">Código en GitHub ↗</a></p>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top"><h3>Mostrador — ventas e inventario</h3><span class="status">Proyecto principal · en desarrollo</span></div>
-      <p class="desc">Este será el sistema de ventas e inventario que desarrollaré más adelante. Por ahora, el portafolio muestra la demo de Mostrador como referencia visual; la versión completa se construirá y conectará a una base de datos y un backend.</p>
-      <ul class="feat"><li>Base visual para el futuro sistema de ventas e inventario.</li><li>La demo actual utiliza datos ficticios guardados en el navegador; no usar con información real.</li><li>El desarrollo futuro incluirá las funciones y servicios de servidor que se definan para el sistema final.</li></ul>
-      <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul>
-      <p class="links"><a href="demos/mostrador/">Abrir demo original ↗</a> · <a href="https://github.com/Anddyaguilar/DEMO-DE-SISTEMA-" target="_blank" rel="noopener">Repositorio original ↗</a></p>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top"><h3>AgroTechProAI — asistente agrícola</h3><span class="status">IA aplicada</span></div>
-      <p class="desc">Chatbot orientado a apoyar a agricultores y personas que desean aprender sobre métodos de siembra y buenas prácticas de cultivo. El proyecto fue presentado en una feria vocacional universitaria y en un hackatón.</p>
-      <ul class="feat"><li>Interfaz construida con React.</li><li>Repositorio principal seleccionado para evitar duplicar versiones incompletas.</li></ul>
-      <ul class="stack"><li>React</li><li>JavaScript</li><li>IA generativa</li></ul>
-      <p class="links"><a href="demos/agrotechproai/">Ver interfaz demo ↗</a> · <a href="https://github.com/Anddyaguilar/agrotechproai-chatboot" target="_blank" rel="noopener">Ver proyecto en GitHub ↗</a></p>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top"><h3>Portafolio profesional</h3><span class="status">Frontend</span></div>
-      <p class="desc">Sitio web accesible y adaptable, desarrollado con HTML, CSS y JavaScript, con navegación móvil, tema claro/oscuro y secciones de proyectos y experiencia.</p>
-      <ul class="stack"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>GitHub Pages</li></ul>
-      <p class="links"><a href="https://github.com/Anddyaguilar/PORTAFOLIO" target="_blank" rel="noopener">Ver código en GitHub ↗</a></p>
-    </article>
-  </div></section>
-
-  <section id="habilidades"><div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>Habilidades técnicas</h2></div>
-    <div class="grid-skills">
-      <div class="skill-group"><span class="mono">FRONTEND</span><p>HTML5, CSS3, JavaScript, React</p></div>
-      <div class="skill-group"><span class="mono">BACKEND</span><p>Node.js, Express, PHP, Laravel</p></div>
-      <div class="skill-group"><span class="mono">BASES DE DATOS</span><p>SQL, MySQL, modelado relacional y respaldos</p></div>
-      <div class="skill-group"><span class="mono">INTEGRACIONES</span><p>APIs, OCR, automatización e IA aplicada</p></div>
-      <div class="skill-group"><span class="mono">HERRAMIENTAS</span><p>Git, GitHub, Linux, VS Code</p></div>
-      <div class="skill-group"><span class="mono">SISTEMAS Y TI</span><p>Soporte técnico, administración de sistemas y redes</p></div>
+  <section class="hero" id="inicio">
+    <div class="hero-grid" aria-hidden="true"></div><div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
+    <div class="container hero-layout">
+      <div class="hero-copy" data-reveal>
+        <div class="eyebrow"><span class="status-pulse"></span> DESARROLLO DE SOFTWARE · NICARAGUA</div>
+        <h1>Ideas claras.<br><span class="gradient-text">Software que funciona.</span></h1>
+        <p class="hero-lead">Soy Anddy Aguilar, Ingeniero en Sistemas y desarrollador Full Stack. Construyo aplicaciones web, APIs y soluciones de datos enfocadas en resolver necesidades reales de negocio.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#proyectos">Explorar proyectos <span>↘</span></a><a class="button button-quiet" href="https://github.com/Anddyaguilar" target="_blank" rel="noopener noreferrer">Ver GitHub <span>↗</span></a></div>
+        <div class="hero-meta"><span><i class="meta-dot"></i> Frontend + Backend</span><span><i class="meta-dot"></i> APIs y bases de datos</span><span><i class="meta-dot"></i> Automatización e IA</span></div>
+      </div>
+      <div class="hero-visual" data-reveal data-delay="150" aria-label="Ilustración de código y arquitectura de software">
+        <div class="visual-glow"></div>
+        <div class="code-window">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>solution.js</span><span class="window-lock">JS</span></div>
+          <div class="code-body">
+            <div><span class="ln">01</span><span class="code-purple">const</span> solution = <span class="code-yellow">{</span></div>
+            <div><span class="ln">02</span>&nbsp;&nbsp;problem: <span class="code-green">'real-world'</span>,</div>
+            <div><span class="ln">03</span>&nbsp;&nbsp;frontend: <span class="code-blue">'React'</span>,</div>
+            <div><span class="ln">04</span>&nbsp;&nbsp;backend: <span class="code-blue">'Node.js'</span>,</div>
+            <div><span class="ln">05</span>&nbsp;&nbsp;database: <span class="code-blue">'MySQL'</span>,</div>
+            <div><span class="ln">06</span>&nbsp;&nbsp;focus: <span class="code-green">'useful software'</span></div>
+            <div><span class="ln">07</span><span class="code-yellow">};</span></div>
+            <div class="code-result"><span class="result-check">✓</span> Diseñado para resolver, no solo para verse bien.</div>
+          </div>
+        </div>
+        <div class="float-chip chip-api"><span class="chip-icon">⌘</span><span><strong>REST APIs</strong><small>Integración de servicios</small></span></div>
+        <div class="float-chip chip-data"><span class="chip-icon">▤</span><span><strong>SQL / MySQL</strong><small>Datos bien estructurados</small></span></div>
+        <div class="visual-caption"><span class="caption-line"></span> DEL PROBLEMA A UNA SOLUCIÓN DIGITAL</div>
+      </div>
     </div>
-  </div></section>
+    <a class="scroll-cue" href="#proyectos"><span></span> DESLIZA PARA EXPLORAR</a>
+  </section>
 
-  <section id="experiencia"><div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Experiencia</h2></div>
-    <div class="job"><span class="when">2023 — 2024</span><div>
-      <h3>Administrador de Sistemas</h3><p class="where">Repuestos Holfer</p>
-      <ul><li>Instalé y adapté un sistema de ventas para facturación, inventario y control de stock.</li><li>Administré bases de datos MySQL, respaldos y mantenimiento.</li><li>Brindé soporte técnico y mantenimiento preventivo de equipos.</li><li>Gestioné la red interna y resolví incidencias de conectividad.</li></ul>
-    </div></div>
-  </div></section>
+  <section class="section projects-section" id="proyectos">
+    <div class="container">
+      <div class="section-heading" data-reveal><div><span class="section-kicker">01 / TRABAJO SELECCIONADO</span><h2>Proyectos con propósito<span class="heading-period">.</span></h2></div><p>Aplicaciones, prototipos y herramientas que conectan tecnología con necesidades concretas.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-featured" data-reveal>
+          <div class="project-art art-orders"><div class="art-top"><span class="art-label"><i></i> ORDER FLOW</span><span class="art-mini">DEMO UI</span></div><div class="orders-preview"><div class="preview-sidebar"><b>OF.</b><i></i><i></i><i></i><i></i></div><div class="preview-content"><div class="preview-title"><span>Panel de pedidos</span><b>＋ Nuevo</b></div><div class="preview-stats"><div><small>Pedidos</small><strong>128</strong><em>+12.8%</em></div><div><small>Procesados</small><strong>96</strong><em>Este mes</em></div></div><div class="preview-row"><i></i><span></span><b></b></div><div class="preview-row"><i></i><span></span><b></b></div><div class="preview-row"><i></i><span></span><b></b></div></div></div></div>
+          <div class="project-info"><div class="project-overline"><span>01 — FULL STACK</span><span class="project-status">Aplicación</span></div><h3>Sistema de pedidos inteligente</h3><p>Gestión de pedidos con enfoque en flujos de trabajo, procesamiento de información y herramientas OCR.</p><ul class="tag-list"><li>React</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>OCR</li></ul><div class="project-links"><a href="https://github.com/Anddyaguilar/sistema-pedidos" target="_blank" rel="noopener noreferrer">Código fuente <span>↗</span></a><a href="demos/pedidos/">Ver demo visual <span>↗</span></a></div></div>
+        </article>
+        <article class="project-card" data-reveal data-delay="80">
+          <div class="project-art art-counter"><div class="art-top"><span class="art-label"><i></i> MOSTRADOR</span><span class="art-mini">EN DESARROLLO</span></div><div class="counter-preview"><div class="counter-head"><span>Ventas e inventario</span><b>● En línea</b></div><div class="counter-body"><div class="counter-products"><div class="counter-search">⌕ Buscar producto o código...</div><div class="counter-item"><span class="product-square">▦</span><span><b>Producto de ejemplo</b><small>SKU-0001</small></span><strong>C$ 250.00</strong></div><div class="counter-item"><span class="product-square">▦</span><span><b>Artículo de muestra</b><small>SKU-0002</small></span><strong>C$ 180.00</strong></div></div><div class="counter-total"><small>TOTAL DE VENTA</small><strong>C$ 430.00</strong><span>Vista conceptual</span></div></div></div></div>
+          <div class="project-info"><div class="project-overline"><span>02 — PRODUCTO EN PROCESO</span><span class="project-status status-planned">En desarrollo</span></div><h3>Mostrador — ventas e inventario</h3><p>La base visual de un futuro sistema para operaciones comerciales. La versión completa se desarrollará con backend y base de datos.</p><ul class="tag-list"><li>JavaScript</li><li>CSS</li><li>HTML</li><li>Próximo: API + SQL</li></ul><div class="project-links"><a href="demos/mostrador/">Explorar prototipo <span>↗</span></a><a href="https://github.com/Anddyaguilar/DEMO-DE-SISTEMA-" target="_blank" rel="noopener noreferrer">Repositorio <span>↗</span></a></div><p class="project-note">Prototipo con datos locales ficticios; no usar para operaciones reales.</p></div>
+        </article>
+        <article class="project-card" data-reveal data-delay="150">
+          <div class="project-art art-agro"><div class="art-top"><span class="art-label"><i></i> AGROTECHPROAI</span><span class="art-mini">IA APLICADA</span></div><div class="agro-preview"><div class="agro-orbit orbit-a"></div><div class="agro-orbit orbit-b"></div><div class="agro-core">✳</div><div class="agro-node node-a">AI</div><div class="agro-node node-b">🌱</div><div class="agro-node node-c">↗</div><span class="agro-label">Conocimiento + tecnología</span></div></div>
+          <div class="project-info"><div class="project-overline"><span>03 — INTELIGENCIA ARTIFICIAL</span><span class="project-status">Prototipo</span></div><h3>AgroTechProAI</h3><p>Asistente conversacional enfocado en información agrícola, métodos de siembra y buenas prácticas de cultivo.</p><ul class="tag-list"><li>React</li><li>JavaScript</li><li>IA generativa</li></ul><div class="project-links"><a href="demos/agrotechproai/">Ver demo visual <span>↗</span></a><a href="https://github.com/Anddyaguilar/agrotechproai-chatboot" target="_blank" rel="noopener noreferrer">Código fuente <span>↗</span></a></div></div>
+        </article>
+      </div>
+      <p class="projects-footnote"><span>ⓘ</span> Las demos visuales representan interfaces de muestra. Algunas funciones requieren servicios backend y no están conectadas a producción.</p>
+    </div>
+  </section>
 
-  <section id="formacion"><div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Formación</h2></div>
-    <div class="edu-row"><strong>Ingeniería en Sistemas</strong><span class="when">Universidad Central de Nicaragua · 2021–2026</span></div>
-    <div class="edu-row"><strong>Desarrollo Web Front-End</strong><span class="when">Mentors International · 2022</span></div>
-    <div class="edu-row"><strong>Introducción a la Ciberseguridad</strong><span class="when">Cisco · 2022</span></div>
-  </div></section>
+  <section class="section skills-section" id="habilidades">
+    <div class="container">
+      <div class="section-heading" data-reveal><div><span class="section-kicker">02 / HERRAMIENTAS</span><h2>Mi stack técnico<span class="heading-period">.</span></h2></div><p>Una base práctica para trabajar en distintas capas de una aplicación, desde la interfaz hasta los datos.</p></div>
+      <div class="skills-layout">
+        <div class="skills-intro" data-reveal><span class="skills-symbol">⌘</span><h3>Entender el sistema completo.</h3><p>Además de escribir código, me interesa cómo se conectan los componentes, cómo se protegen los datos y cómo se mantiene una solución a largo plazo.</p><a href="https://github.com/Anddyaguilar" target="_blank" rel="noopener noreferrer">Explorar mi GitHub <span>↗</span></a></div>
+        <div class="skills-grid">
+          <article class="skill-card" data-reveal><span class="skill-number">01</span><div class="skill-icon">◈</div><h3>Frontend</h3><p>Interfaces claras, accesibles y adaptables a distintos dispositivos.</p><div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span></div></article>
+          <article class="skill-card" data-reveal data-delay="60"><span class="skill-number">02</span><div class="skill-icon">⌘</div><h3>Backend</h3><p>Lógica de negocio, endpoints y conexión entre servicios.</p><div class="skill-tags"><span>Node.js</span><span>Express</span><span>PHP</span><span>Laravel</span></div></article>
+          <article class="skill-card" data-reveal data-delay="120"><span class="skill-number">03</span><div class="skill-icon">▤</div><h3>Datos</h3><p>Persistencia, consultas y organización de información.</p><div class="skill-tags"><span>MySQL</span><span>SQL</span><span>Modelado relacional</span></div></article>
+          <article class="skill-card" data-reveal data-delay="180"><span class="skill-number">04</span><div class="skill-icon">⌁</div><h3>Integración y sistemas</h3><p>Conectar herramientas, automatizar tareas y dar soporte técnico.</p><div class="skill-tags"><span>REST APIs</span><span>OCR</span><span>Git</span><span>Linux</span><span>Redes</span></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section journey-section" id="trayectoria">
+    <div class="container">
+      <div class="section-heading" data-reveal><div><span class="section-kicker">03 / RECORRIDO</span><h2>Experiencia y formación<span class="heading-period">.</span></h2></div><p>Experiencia práctica en sistemas, soporte, bases de datos y formación en desarrollo de software.</p></div>
+      <div class="journey-grid">
+        <div class="journey-column" data-reveal><span class="column-label">EXPERIENCIA</span><article class="timeline-item"><span class="timeline-point"></span><div class="timeline-date">2023 — 2024</div><h3>Administrador de Sistemas</h3><p class="timeline-org">Repuestos Holfer</p><ul><li>Instalación y adaptación de un sistema de ventas para facturación, inventario y control de stock.</li><li>Administración de MySQL, respaldos y mantenimiento de datos.</li><li>Soporte técnico, mantenimiento preventivo y gestión de red interna.</li></ul></article></div>
+        <div class="journey-column" data-reveal data-delay="100"><span class="column-label">FORMACIÓN</span><article class="timeline-item"><span class="timeline-point"></span><div class="timeline-date">2021 — 2026</div><h3>Ingeniería en Sistemas</h3><p class="timeline-org">Universidad Central de Nicaragua</p></article><article class="timeline-item"><span class="timeline-point"></span><div class="timeline-date">2022</div><h3>Desarrollo Web Front-End</h3><p class="timeline-org">Mentors International</p></article><article class="timeline-item"><span class="timeline-point"></span><div class="timeline-date">2022</div><h3>Introducción a la Ciberseguridad</h3><p class="timeline-org">Cisco</p></article></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contacto">
+    <div class="container contact-panel" data-reveal><div class="contact-grid" aria-hidden="true"></div><div class="contact-copy"><span class="section-kicker">04 / PRÓXIMO PASO</span><h2>¿Tienes un proyecto<br>en mente<span class="gradient-text">?</span></h2><p>Estoy abierto a oportunidades y colaboraciones en desarrollo web, sistemas de gestión e integración de servicios.</p><div class="contact-actions"><a class="button button-primary" href="mailto:anddyaguilar07@gmail.com">Escríbeme un correo <span>↗</span></a><a class="button button-quiet" href="https://wa.me/50555045722" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a></div></div><div class="contact-side"><span class="contact-availability"><i></i> DISPONIBLE PARA OPORTUNIDADES</span><span class="contact-location">Managua, Nicaragua</span><span class="contact-work">Presencial · Híbrido · Remoto</span></div></div>
+  </section>
 </main>
-<footer id="contacto"><div class="wrap">
-  <div><p class="mono" style="color:var(--amber);margin:0 0 .4rem">DISPONIBLE PARA OPORTUNIDADES</p><p style="margin:0;color:var(--fg-dim)">Nicaragua · Presencial, híbrido y remoto</p><p class="byline">© <span id="year"></span> Anddy Aguilar</p></div>
-  <div style="display:flex;flex-direction:column;gap:.3rem;align-items:flex-end"><a href="mailto:anddyaguilar07@gmail.com">anddyaguilar07@gmail.com</a><a href="https://wa.me/50555045722" target="_blank" rel="noopener">WhatsApp</a><a href="https://github.com/Anddyaguilar" target="_blank" rel="noopener">github.com/Anddyaguilar</a></div>
-</div></footer>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#inicio">ANDDY AGUILAR<span>.</span></a><p>Diseñado y desarrollado con intención.</p><div class="footer-links"><a href="mailto:anddyaguilar07@gmail.com">Correo</a><a href="https://github.com/Anddyaguilar" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© <span id="year"></span></span></div></div></footer>
 <script src="js/main.js"></script>
-</body></html>
+</body>
+</html>
