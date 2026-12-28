@@ -1,60 +1,120 @@
-// Menú móvil
-const navToggle = document.getElementById('nav-toggle');
-const nav = document.getElementById('primary-nav');
-navToggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-nav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => nav.classList.remove('open'));
-});
+(() => {
+  'use strict';
 
-// Resaltar el enlace de la sección visible
-const navLinks = Array.from(nav.querySelectorAll('a'));
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute('href')))
-  .filter(Boolean);
+  const root = document.documentElement;
+  const navToggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('primary-nav');
+  const themeToggle = document.getElementById('theme-toggle');
 
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const id = '#' + entry.target.id;
-      const link = navLinks.find((a) => a.getAttribute('href') === id);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        navLinks.forEach((a) => a.classList.remove('active'));
-        link.classList.add('active');
+  // Menú móvil accesible: se cierra al navegar y con Escape.
+  if (navToggle && nav) {
+    const closeMenu = () => {
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Abrir menú');
+    };
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 650) closeMenu();
+    });
+  }
+
+  // Tema claro/oscuro: recuerda la elección cuando el navegador lo permite.
+  const applyTheme = (theme) => {
+    root.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      const isDark = theme === 'dark';
+      themeToggle.textContent = isDark ? '☼' : '☾';
+      themeToggle.setAttribute('aria-label', isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+      themeToggle.setAttribute('title', isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    }
+  };
+
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('anddy-portfolio-theme');
+  } catch (_) {
+    // El sitio funciona también si el almacenamiento está bloqueado.
+  }
+  const systemPrefersLight = window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: light)').matches;
+  applyTheme(savedTheme === 'light' || savedTheme === 'dark'
+    ? savedTheme
+    : (systemPrefersLight ? 'light' : 'dark'));
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem('anddy-portfolio-theme', nextTheme);
+      } catch (_) {
+        // La selección se mantiene durante la visita aunque no se pueda guardar.
       }
     });
-  },
-  { rootMargin: '-45% 0px -50% 0px' }
-);
-sections.forEach((s) => sectionObserver.observe(s));
+  }
 
-// Revelar secciones al hacer scroll
-const revealObserver = new IntersectionObserver(
-  (entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        obs.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-document.querySelectorAll('main section').forEach((s) => revealObserver.observe(s));
+  // Revelado progresivo de elementos al entrar en pantalla.
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Interruptor de tema (solo para esta visita; no se guarda)
-const themeToggle = document.getElementById('theme-toggle');
-const root = document.documentElement;
-themeToggle.addEventListener('click', () => {
-  const current = root.getAttribute('data-theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDark = current ? current === 'dark' : prefersDark;
-  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  themeToggle.textContent = isDark ? '◐ Oscuro' : '◑ Claro';
-});
+  revealItems.forEach((item) => {
+    const delay = Number(item.getAttribute('data-delay') || 0);
+    item.style.setProperty('--delay', Math.min(delay, 240) + 'ms');
+  });
 
-// Año del footer
-document.getElementById('year').textContent = new Date().getFullYear();
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  }
+
+  // Resalta el enlace correspondiente a la sección visible.
+  const sectionLinks = Array.from(document.querySelectorAll('#primary-nav a[href^="#"]'));
+  const observedSections = sectionLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        sectionLinks.forEach((link) => {
+          const active = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    observedSections.forEach((section) => activeObserver.observe(section));
+  }
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
