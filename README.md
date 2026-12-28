@@ -1,13 +1,13 @@
 # Portafolio — Anddy Aguilar
 
-Portafolio profesional estático para presentar proyectos de desarrollo Full Stack, sistemas de negocio e inteligencia artificial aplicada.
+Portafolio profesional de desarrollo Full Stack. Presenta proyectos seleccionados y demos visuales construidas a partir de sus interfaces originales.
 
 ## Proyectos destacados
 
-- **Mostrador — ventas e inventario:** demo original tomada del repositorio DEMO-DE-SISTEMA-, conservando su HTML, CSS y JavaScript. Incluye acceso por roles de demostración, ventas, caja, inventario, compras, clientes, devoluciones, historial, usuarios, configuración e impresión de tickets. Los datos se guardan en localStorage; no es un sistema de producción. [Repositorio original](https://github.com/Anddyaguilar/DEMO-DE-SISTEMA-) · [Demo dentro del portafolio](demos/mostrador/)
-- **Sistema de pedidos:** el repositorio contiene una aplicación React y backend Node/Express, pero para ejecutarla se deben instalar dependencias y configurar su servidor y base de datos. Por eso se enlaza el código original en lugar de presentar una demo estática distinta. [Código](https://github.com/Anddyaguilar/sistema-pedidos)
-- **Sistema de ventas:** repositorio pendiente de completar; actualmente no contiene los archivos de aplicación necesarios para una demo funcional. [Repositorio](https://github.com/Anddyaguilar/sistemas_ventas)
-- **AgroTechProAI:** se muestra una sola versión del asistente agrícola para evitar duplicar repositorios.
+- **Sistema de pedidos:** demo visual inspirada en el layout, navegación, tarjetas de métricas y tablas que aparecen en el proyecto React original. Los registros son ficticios; la demo no llama al backend. [Demo visual](demos/pedidos/) · [Código fuente original](https://github.com/Anddyaguilar/sistema-pedidos)
+- **Mostrador — ventas e inventario:** se reutilizan los archivos originales HTML, CSS y JavaScript del repositorio. [Demo original](demos/mostrador/) · [Repositorio](https://github.com/Anddyaguilar/DEMO-DE-SISTEMA-)
+- **AgroTechProAI:** demo visual basada en el diseño original de chat React, con respuestas simuladas y sin conexión al servicio de IA. [Demo visual](demos/agrotechproai/) · [Código original](https://github.com/Anddyaguilar/agrotechproai-chatboot)
+- **Sistema de ventas:** el repositorio enlazado no contiene aún una interfaz fuente suficiente para reproducirla fielmente. Se evita presentar una maqueta genérica como si fuera el sistema original. [Repositorio](https://github.com/Anddyaguilar/sistemas_ventas)
 
 ## Estructura
 
@@ -15,29 +15,24 @@ Portafolio profesional estático para presentar proyectos de desarrollo Full Sta
     ├── index.html
     ├── css/style.css
     ├── js/main.js
-    ├── demos/
-    │   └── mostrador/
-    │       ├── index.html
-    │       ├── css/styles.css
-    │       └── js/app.js
-    └── README.md
+    └── demos/
+        ├── mostrador/       # archivos originales del proyecto de ventas
+        ├── pedidos/         # demo visual basada en el diseño React
+        └── agrotechproai/   # demo visual basada en el diseño del chat
 
-## Demo original de Mostrador
+## Sobre las demos
 
-La carpeta demos/mostrador/ conserva el código de interfaz original del repositorio de ventas e inventario. Se mantuvieron los archivos HTML, CSS y JavaScript y sus rutas relativas.
+Las demos visuales tienen como objetivo presentar la apariencia de los proyectos en un portafolio. Utilizan datos de ejemplo y no reemplazan el backend ni representan funcionalidades de producción. La demo de Mostrador conserva el código original del repositorio; las demos de pedidos y AgroTechProAI son reproducciones visuales basadas en la estructura y los estilos encontrados en sus respectivos proyectos.
 
-Credenciales de demostración incluidas en el código original: usuario admin, contraseña 1234; también se describen los usuarios de demostración en la pantalla de acceso. Son credenciales públicas y no deben usarse en producción.
+No introduzcas información real, contraseñas privadas ni datos de clientes en las demos públicas.
 
-La aplicación guarda información en localStorage del navegador. No sincroniza datos entre dispositivos ni usuarios y no tiene servidor/base de datos conectados. Utiliza solo datos ficticios.
+## Publicación con GitHub Pages
 
-## Publicar con GitHub Pages
+1. En el repositorio, abre **Settings → Pages**.
+2. En **Build and deployment**, selecciona **Deploy from a branch**.
+3. Selecciona la rama `main` y carpeta `/(root)`, y pulsa **Save**.
+4. Cuando termine la publicación, abre `https://anddyaguilar.github.io/PORTAFOLIO/`.
 
-1. Abre el repositorio PORTAFOLIO.
-2. Entra en Settings → Pages.
-3. En Build and deployment, selecciona Deploy from a branch.
-4. Selecciona la rama main y la carpeta /(root); pulsa Save.
-5. Cuando finalice la publicación, comprueba el sitio en https://anddyaguilar.github.io/PORTAFOLIO/.
+## Tecnologías
 
-## Tecnologías presentes en los proyectos
-
-HTML, CSS, JavaScript, React, Node.js, Express, MySQL y OCR (según cada repositorio).
+HTML, CSS, JavaScript, React, Node.js, Express, MySQL y OCR (según el proyecto enlazado).
